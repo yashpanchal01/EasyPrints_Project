@@ -5,10 +5,8 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
 if (!supabaseUrl || !supabaseKey) {
-    console.error("🔴 Supabase Env Vars missing!")
-    console.error("URL:", supabaseUrl)
-    // Don't log the full key for security, just check presence
-    console.error("Key:", supabaseKey ? "Present (Starts with " + supabaseKey.substring(0, 5) + ")" : "Missing")
+    // This text will show up in the Vercel Build Logs in RED
+    throw new Error("❌ STARTUP FAILED: 'NEXT_PUBLIC_SUPABASE_URL' or 'NEXT_PUBLIC_SUPABASE_ANON_KEY' is missing in Vercel Settings. Please add them!");
 }
 
-export const supabase = createClient(supabaseUrl!, supabaseKey!)
+export const supabase = createClient(supabaseUrl, supabaseKey);
